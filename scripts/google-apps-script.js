@@ -1,0 +1,40 @@
+/**
+ * Google Apps Script for RSVP → Google Sheet
+ *
+ * Setup:
+ * 1. Create a Google Sheet named "Invitati Sorin Alexandrina"
+ * 2. First row headers:
+ *    Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mentiuni
+ * 3. Extensions → Apps Script → paste this file
+ * 4. Deploy → New deployment → Web app
+ *    - Execute as: Me
+ *    - Who has access: Anyone
+ * 5. Copy the Web App URL into VITE_RSVP_WEBAPP_URL
+ */
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+  const data = JSON.parse(e.postData.contents)
+
+  sheet.appendRow([
+    new Date(),
+    data.name || '',
+    data.attendance || '',
+    data.partner || '',
+    data.children || 0,
+    data.menuStandard || 0,
+    data.menuVegetarian || 0,
+    data.menuLent || 0,
+    data.notes || '',
+  ])
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
+    ContentService.MimeType.JSON,
+  )
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
+    ContentService.MimeType.JSON,
+  )
+}
