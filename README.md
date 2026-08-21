@@ -86,5 +86,5 @@ Dacă RSVP-ul trebuie să meargă și online, pune `VITE_RSVP_WEBAPP_URL` în `.
 ## Note
 
 - Orele din program (13:30 / 16:00) sunt placeholder până le confirmi.
-- Numele locației de petrecere lipsește; rămâne „Petrecere” + link Maps.
+- Petrecerea este la Tresor Le Palais Timișoara.
 - Nu există login și lista de invitați nu e publică pe site.

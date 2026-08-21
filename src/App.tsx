@@ -4,6 +4,7 @@ import { Gallery } from './components/Gallery'
 import { Godparents } from './components/Godparents'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
+import { Parents } from './components/Parents'
 import { RsvpForm } from './components/RsvpForm'
 import { Schedule } from './components/Schedule'
 import { Story } from './components/Story'
@@ -15,6 +16,7 @@ function App() {
       <main>
         <Hero />
         <Story />
+        <Parents />
         <Godparents />
         <Schedule />
         <Gallery />

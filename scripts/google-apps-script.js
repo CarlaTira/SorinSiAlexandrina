@@ -12,8 +12,31 @@
  * 5. Copy the Web App URL into VITE_RSVP_WEBAPP_URL
  */
 
+const HEADERS = [
+  'Timestamp',
+  'Nume',
+  'Confirmare',
+  'Partener',
+  'Nr copii',
+  'Meniu standard',
+  'Meniu vegetarian',
+  'Meniu de post',
+  'Mențiuni',
+]
+
+function ensureHeaders(sheet) {
+  const firstRow = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0]
+  const missing = firstRow.every((cell) => cell === '')
+  const outdated = firstRow.join('|') !== HEADERS.join('|')
+
+  if (missing || outdated) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
+  }
+}
+
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+  ensureHeaders(sheet)
   const data = JSON.parse(e.postData.contents)
 
   sheet.appendRow([

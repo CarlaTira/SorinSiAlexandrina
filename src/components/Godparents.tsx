@@ -9,7 +9,7 @@ export function Godparents() {
         <p className="mx-auto mt-4 max-w-xl text-muted">
           Nașii noștri dragi, care ne sunt familie prin alegere și prin inimă.
         </p>
-        <div className="mt-12 grid gap-8">
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
           {event.godparents.map((group) => (
             <article
               key={group.family}

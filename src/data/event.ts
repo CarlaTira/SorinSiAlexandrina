@@ -22,10 +22,25 @@ export const event = {
 
 Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și botezul lui Albert. Ne-ar umple inima să fiți alături de noi, să râdem, să dansăm și să trăim această zi împreună.`,
   },
+  parents: [
+    {
+      side: 'Părinții mirelui',
+      names: 'Traian și Felicia',
+    },
+    {
+      side: 'Părinții miresei',
+      names: 'Sabin și Daniela',
+    },
+  ],
   godparents: [
     {
-      family: 'Familia Popescu',
-      names: 'Nașii noștri',
+      family: 'Familia Lazăr',
+      names: 'Anca și Titus',
+      photo: '/photos/nasi.svg',
+    },
+    {
+      family: 'Familia Breazu',
+      names: 'Mircea și Mihaela',
       photo: '/photos/nasi.svg',
     },
   ],
@@ -33,14 +48,14 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
     {
       time: '13:30',
       title: 'Cununie religioasă & Botez',
-      description: 'Catedrala Timișoara — cununia noastră și botezul lui Albert',
-      mapsUrl: 'https://maps.app.goo.gl/taJ45fk5QG7jxeYq5',
+      description: 'Biserica Sf. Ilie Tesviteanul — cununia noastră și botezul lui Albert',
+      mapsUrl: 'https://maps.app.goo.gl/qvyTgLrXZerMUxer6',
     },
     {
       time: '16:00',
       title: 'Petrecere',
-      description: 'Continuăm sărbătoarea împreună',
-      mapsUrl: 'https://maps.app.goo.gl/VxXzUAfnc6BBtBRg9',
+      description: 'Tresor Le Palais Timișoara — continuăm sărbătoarea împreună',
+      mapsUrl: 'https://maps.app.goo.gl/MFRmyBsQDXh454HGA',
     },
   ],
   couplePhotos: [
@@ -63,10 +78,6 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
     {
       src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM.jpeg'),
       alt: 'Sorin și Alexandrina în mașină',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.57 PM (1).jpeg'),
-      alt: 'Sorin și Alexandrina în cabină',
     },
   ],
   gallery: [
@@ -91,10 +102,6 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
       alt: 'Sorin și Alexandrina în mașină',
     },
     {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.57 PM (1).jpeg'),
-      alt: 'Sorin și Alexandrina în cabină',
-    },
-    {
       src: miri('WhatsApp Image 2026-08-18 at 4.32.57 PM.jpeg'),
       alt: 'Sorin și Alexandrina în călătorie',
     },
@@ -105,6 +112,7 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
   ],
   nav: [
     { href: '#poveste', label: 'Povestea Noastră' },
+    { href: '#parinti', label: 'Părinții' },
     { href: '#nasi', label: 'Nașii' },
     { href: '#program', label: 'Programul Zilei' },
     { href: '#galerie', label: 'Galerie' },
