@@ -45,53 +45,53 @@ export function Hero() {
   }, [photos.length])
 
   return (
-    <section id="top" className="relative min-h-[calc(100svh-3.5rem)] overflow-hidden">
+    <section id="top" className="relative overflow-hidden bg-ink md:min-h-[calc(100svh-3.5rem)]">
       {photos.map((photo, photoIndex) => (
         <img
           key={photo.src}
           src={photo.src}
           alt={photo.alt}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+          className={`absolute inset-x-0 top-0 h-[52svh] w-full object-cover transition-opacity duration-1000 md:inset-0 md:h-full ${
             photoIndex === 2 ? 'object-top' : 'object-[center_20%]'
           } ${
             photoIndex === index ? 'opacity-100' : 'opacity-0'
           }`}
         />
       ))}
-      <div className="hero-photo-overlay absolute inset-0" />
+      <div className="hero-photo-overlay absolute inset-x-0 top-0 h-[52svh] md:inset-0 md:h-auto" />
 
-      <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center px-6 pb-36 pt-24 text-center text-ivory">
-        <p className="hero-gold-outline mb-4 text-xs uppercase tracking-[0.35em] text-cream">
+      <div className="relative z-10 flex flex-col items-center px-6 pb-10 pt-[calc(52svh+3.5rem)] text-center text-ivory md:min-h-[calc(100svh-3.5rem)] md:justify-center md:pb-36 md:pt-24">
+        <p className="hero-gold-outline mb-2 text-xs uppercase tracking-[0.35em] text-cream md:mb-4">
           <WordRain text="Vă invităm la nunta noastră" start={200} />
         </p>
-        <h1 className="font-display text-5xl font-medium uppercase leading-tight md:text-7xl">
+        <h1 className="hero-names-glow font-display text-4xl font-medium uppercase leading-tight md:text-6xl">
           <WordRain
             text={`${event.couple.groom} & ${event.couple.bride}`}
             start={1200}
           />
         </h1>
-        <p className="hero-gold-outline mt-4 font-script text-4xl leading-none text-cream md:text-5xl">
+        <p className="hero-gold-outline mt-2 font-script text-4xl leading-none text-cream md:mt-4 md:text-5xl">
           <WordRain text={`și botezul lui ${event.child.name}`} start={1900} />
         </p>
         <div
-          className="ornamental-rule hero-reveal mt-8 text-lg"
+          className="ornamental-rule hero-reveal mt-4 text-lg md:mt-8"
           style={{ '--reveal-delay': '2750ms' } as CSSProperties}
           aria-hidden="true"
         >
           ·
         </div>
-        <p className="mt-8 text-sm uppercase tracking-[0.3em]">
+        <p className="mt-4 text-sm uppercase tracking-[0.3em] md:mt-8">
           <WordRain text={event.date.displayShort} start={3000} />
         </p>
         <a
           href="#rsvp"
-          className="mt-10 rounded-full border border-gold/80 bg-ink/25 px-8 py-3 text-sm uppercase tracking-widest text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-ink"
+          className="mt-6 rounded-full border border-gold/80 bg-ink/25 px-8 py-3 text-sm uppercase tracking-widest text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-ink md:mt-10"
         >
           <HeroReveal delay={3900}>Confirmă prezența</HeroReveal>
         </a>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-4">
+      <div className="absolute inset-x-0 top-[calc(52svh-2rem)] z-10 flex justify-center px-4 md:bottom-6 md:top-auto">
         <div className="flex max-w-5xl items-end gap-2 overflow-x-auto pb-1 md:gap-4">
           {photos.map((photo, photoIndex) => (
             <button
