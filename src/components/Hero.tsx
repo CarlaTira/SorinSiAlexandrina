@@ -1,5 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { event } from '../data/event'
+
+const wordDelay = 180
+
+function WordRain({ text, start = 0 }: { text: string; start?: number }) {
+  return (
+    <span aria-label={text}>
+      {text.split(' ').map((word, wordIndex) => (
+        <span
+          key={`${word}-${wordIndex}`}
+          aria-hidden="true"
+          className="hero-word"
+          style={{ '--word-delay': `${start + wordIndex * wordDelay}ms` } as CSSProperties}
+        >
+          {word}
+          {wordIndex < text.split(' ').length - 1 ? '\u00a0' : ''}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function HeroReveal({ children, delay }: { children: ReactNode; delay: number }) {
+  return (
+    <span
+      className="hero-reveal"
+      style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
+    >
+      {children}
+    </span>
+  )
+}
 
 export function Hero() {
   const photos = event.couplePhotos
@@ -27,25 +58,36 @@ export function Hero() {
           }`}
         />
       ))}
-      <div className="absolute inset-0 bg-linear-to-b from-ink/35 via-ink/40 to-ink/75" />
+      <div className="hero-photo-overlay absolute inset-0" />
 
       <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center px-6 pb-36 pt-24 text-center text-ivory">
         <p className="mb-4 text-xs uppercase tracking-[0.35em] text-cream">
-          Vă invităm la nunta noastra
+          <WordRain text="Vă invităm la nunta noastră" start={200} />
         </p>
         <h1 className="font-serif text-5xl font-medium leading-tight md:text-7xl">
-          {event.couple.groom} & {event.couple.bride}
+          <WordRain
+            text={`${event.couple.groom} & ${event.couple.bride}`}
+            start={1200}
+          />
         </h1>
         <p className="mt-4 font-serif text-2xl italic text-cream">
-          și botezul lui {event.child.name}
+          <WordRain text={`și botezul lui ${event.child.name}`} start={1900} />
         </p>
-        <div className="mt-8 h-px w-16 bg-gold" />
-        <p className="mt-8 text-sm uppercase tracking-[0.3em]">{event.date.displayShort}</p>
+        <div
+          className="ornamental-rule hero-reveal mt-8 text-lg"
+          style={{ '--reveal-delay': '2750ms' } as CSSProperties}
+          aria-hidden="true"
+        >
+          ·
+        </div>
+        <p className="mt-8 text-sm uppercase tracking-[0.3em]">
+          <WordRain text={event.date.displayShort} start={3000} />
+        </p>
         <a
           href="#rsvp"
-          className="mt-10 rounded-full border border-gold bg-gold/20 px-8 py-3 text-sm uppercase tracking-widest text-ivory hover:bg-gold hover:text-ink"
+          className="mt-10 rounded-full border border-gold/80 bg-ink/25 px-8 py-3 text-sm uppercase tracking-widest text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-ink"
         >
-          Confirmă prezența
+          <HeroReveal delay={3900}>Confirmă prezența</HeroReveal>
         </a>
       </div>
 

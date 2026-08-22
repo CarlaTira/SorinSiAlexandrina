@@ -78,17 +78,17 @@ export function RsvpForm() {
   }
 
   return (
-    <section id="rsvp" className="bg-ivory px-6 py-24 md:px-8">
+    <section id="rsvp" className="bg-ivory px-6 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-xl">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">RSVP</p>
-          <h2 className="mt-3 font-serif text-4xl text-ink md:text-5xl">Confirmă prezența</h2>
+          <h2 className="metallic-title mt-3 font-serif text-4xl md:text-5xl">Confirmă prezența</h2>
           <p className="mt-4 text-muted">
             Vă rugăm să confirmați prezența până la data de {event.date.rsvpDeadline}
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="mt-10 space-y-6">
+        <form onSubmit={onSubmit} className="mt-8 space-y-5">
           <fieldset className="space-y-3">
             <legend className="mb-2 text-sm font-medium">Vei fi alături de noi?</legend>
             <label className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3">

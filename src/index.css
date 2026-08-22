@@ -1,15 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --color-ivory: #f6f1e8;
-  --color-cream: #efe6d6;
-  --color-gold: #b08d57;
-  --color-gold-dark: #8c6b3a;
-  --color-ink: #3a3228;
-  --color-muted: #6b5e50;
+  --font-sans: 'Manrope', sans-serif;
+  --color-ivory: #faf7f0;
+  --color-cream: #eee5d5;
+  --color-gold: #aa8248;
+  --color-gold-dark: #76582e;
+  --color-copper: #985f3f;
+  --color-ink: #27352f;
+  --color-muted: #64635a;
 }
 
 html {
@@ -21,9 +22,82 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-ivory);
+  background-image:
+    linear-gradient(rgb(39 53 47 / 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(39 53 47 / 0.014) 1px, transparent 1px);
+  background-size: 28px 28px;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.ornamental-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+}
+
+.ornamental-rule::before,
+.ornamental-rule::after {
+  width: 2.5rem;
+  height: 1px;
+  content: '';
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.metallic-title {
+  color: var(--color-gold-dark);
+  background: linear-gradient(105deg, var(--color-copper), var(--color-gold) 48%, #805033);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-photo-overlay {
+  background-image:
+    linear-gradient(to bottom, rgb(58 43 28 / 0.18), rgb(39 53 47 / 0.42) 48%, rgb(24 35 30 / 0.86)),
+    repeating-linear-gradient(105deg, rgb(238 229 213 / 0.025) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 10rem rgb(75 48 25 / 0.2);
 }
 
 ::selection {
   background: color-mix(in oklab, var(--color-gold) 35%, white);
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-reveal {
+  display: inline-block;
+  animation: hero-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.hero-word {
+  display: inline-block;
+  animation: hero-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--word-delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-word {
+    animation: none;
+  }
 }
