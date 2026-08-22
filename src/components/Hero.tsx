@@ -51,7 +51,7 @@ export function Hero() {
           key={photo.src}
           src={photo.src}
           alt={photo.alt}
-          className={`absolute inset-x-0 top-0 h-[52svh] w-full object-cover transition-opacity duration-1000 md:inset-0 md:h-full ${
+          className={`absolute inset-x-0 top-0 h-[52svh] w-full object-cover transition-opacity duration-[1800ms] ease-in-out md:inset-0 md:h-full ${
             photoIndex === 2 ? 'object-top' : 'object-[center_20%]'
           } ${
             photoIndex === index ? 'opacity-100' : 'opacity-0'
@@ -70,7 +70,7 @@ export function Hero() {
             start={1200}
           />
         </h1>
-        <p className="hero-gold-outline mt-2 font-script text-4xl leading-none text-cream md:mt-4 md:text-5xl">
+        <p className="hero-script-light mt-2 font-script text-4xl leading-none text-[#e4bd72] md:mt-4 md:text-5xl">
           <WordRain text={`și botezul lui ${event.child.name}`} start={1900} />
         </p>
         <div
@@ -99,7 +99,7 @@ export function Hero() {
               type="button"
               onClick={() => setIndex(photoIndex)}
               aria-label={`Arată ${photo.alt}`}
-              className={`shrink-0 overflow-hidden rounded-xl border-2 bg-ivory p-1 shadow-lg transition ${
+              className={`shrink-0 overflow-hidden rounded-xl border-2 bg-ivory p-1 shadow-lg transition duration-500 ease-out ${
                 photoIndex === index
                   ? 'border-gold scale-105'
                   : 'border-ivory/70 opacity-80 hover:opacity-100'
