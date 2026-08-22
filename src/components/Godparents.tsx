@@ -13,7 +13,7 @@ export function Godparents() {
           {event.godparents.map((group) => (
             <article
               key={group.family}
-              className="bg-ivory px-6 py-10 shadow-[0_20px_50px_-30px_rgba(58,50,40,0.5)]"
+              className="border-t-4 border-ink bg-ivory px-6 py-10 shadow-[0_20px_50px_-30px_rgba(39,53,47,0.45)]"
             >
               <h3 className="font-serif text-3xl text-ink">{group.family}</h3>
               <p className="mt-2 text-muted">{group.names}</p>

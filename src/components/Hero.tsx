@@ -61,16 +61,16 @@ export function Hero() {
       <div className="hero-photo-overlay absolute inset-0" />
 
       <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center px-6 pb-36 pt-24 text-center text-ivory">
-        <p className="mb-4 text-xs uppercase tracking-[0.35em] text-cream">
+        <p className="hero-gold-outline mb-4 text-xs uppercase tracking-[0.35em] text-cream">
           <WordRain text="Vă invităm la nunta noastră" start={200} />
         </p>
-        <h1 className="font-serif text-5xl font-medium leading-tight md:text-7xl">
+        <h1 className="font-display text-5xl font-medium uppercase leading-tight md:text-7xl">
           <WordRain
             text={`${event.couple.groom} & ${event.couple.bride}`}
             start={1200}
           />
         </h1>
-        <p className="mt-4 font-serif text-2xl italic text-cream">
+        <p className="hero-gold-outline mt-4 font-script text-4xl leading-none text-cream md:text-5xl">
           <WordRain text={`și botezul lui ${event.child.name}`} start={1900} />
         </p>
         <div

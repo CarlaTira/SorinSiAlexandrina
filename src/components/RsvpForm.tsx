@@ -78,7 +78,7 @@ export function RsvpForm() {
   }
 
   return (
-    <section id="rsvp" className="bg-ivory px-6 py-16 md:px-8 md:py-20">
+    <section id="rsvp" className="bg-cream px-6 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-xl">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">RSVP</p>
@@ -91,7 +91,7 @@ export function RsvpForm() {
         <form onSubmit={onSubmit} className="mt-8 space-y-5">
           <fieldset className="space-y-3">
             <legend className="mb-2 text-sm font-medium">Vei fi alături de noi?</legend>
-            <label className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3">
+            <label className="flex items-center gap-3 rounded-xl border border-gold/30 bg-ivory px-4 py-3">
               <input
                 type="radio"
                 name="attendance"
@@ -100,7 +100,7 @@ export function RsvpForm() {
               />
               Vin cu mare drag!
             </label>
-            <label className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3">
+            <label className="flex items-center gap-3 rounded-xl border border-gold/30 bg-ivory px-4 py-3">
               <input
                 type="radio"
                 name="attendance"
@@ -117,7 +117,7 @@ export function RsvpForm() {
               required
               value={form.name}
               onChange={(e) => setForm((current) => ({ ...current, name: e.target.value }))}
-              className="w-full rounded-xl border border-gold/30 bg-white px-4 py-3 outline-none focus:border-gold"
+              className="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 outline-none focus:border-ink"
               placeholder="Nume și prenume"
             />
           </label>
@@ -131,7 +131,7 @@ export function RsvpForm() {
               autoComplete="tel"
               value={form.phone}
               onChange={(e) => setForm((current) => ({ ...current, phone: e.target.value }))}
-              className="w-full rounded-xl border border-gold/30 bg-white px-4 py-3 outline-none focus:border-gold"
+              className="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 outline-none focus:border-ink"
               placeholder="07xx xxx xxx"
             />
           </label>
@@ -144,7 +144,7 @@ export function RsvpForm() {
                   {(['yes', 'no'] as const).map((value) => (
                     <label
                       key={value}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-ivory px-4 py-3"
                     >
                       <input
                         type="radio"
@@ -170,7 +170,7 @@ export function RsvpForm() {
                   {(['yes', 'no'] as const).map((value) => (
                     <label
                       key={value}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-ivory px-4 py-3"
                     >
                       <input
                         type="radio"
@@ -216,7 +216,7 @@ export function RsvpForm() {
             <textarea
               value={form.notes}
               onChange={(e) => setForm((current) => ({ ...current, notes: e.target.value }))}
-              className="min-h-28 w-full rounded-xl border border-gold/30 bg-white px-4 py-3 outline-none focus:border-gold"
+              className="min-h-28 w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 outline-none focus:border-ink"
               placeholder="Ai vreo alergie alimentară sau o dietă specifică? Te rugăm să ne scrii aici."
             />
           </label>
@@ -224,7 +224,7 @@ export function RsvpForm() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full rounded-full bg-gold px-8 py-3 text-sm uppercase tracking-widest text-ivory hover:bg-gold-dark disabled:opacity-60"
+            className="w-full rounded-full bg-ink px-8 py-3 text-sm uppercase tracking-widest text-ivory hover:bg-gold hover:text-ink disabled:opacity-60"
           >
             {status === 'sending' ? 'Se trimite…' : 'Trimite răspunsul'}
           </button>
@@ -250,7 +250,7 @@ function NumberField({
   onChange: (value: number) => void
 }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-gold/30 bg-cream/50 px-4 py-3">
+    <div className="flex items-center justify-between rounded-xl border border-gold/30 bg-ivory px-4 py-3">
       <span>{label}</span>
       <div className="flex items-center gap-3">
         <button
