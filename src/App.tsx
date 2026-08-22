@@ -1,6 +1,5 @@
 import { Countdown } from './components/Countdown'
 import { Footer } from './components/Footer'
-import { Gallery } from './components/Gallery'
 import { Godparents } from './components/Godparents'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
@@ -13,13 +12,12 @@ function App() {
   return (
     <div className="min-h-svh bg-ivory font-sans text-ink">
       <Nav />
-      <main>
+      <main className="pt-14">
         <Hero />
         <Story />
         <Parents />
         <Godparents />
         <Schedule />
-        <Gallery />
         <RsvpForm />
         <Countdown />
       </main>

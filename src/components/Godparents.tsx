@@ -13,17 +13,10 @@ export function Godparents() {
           {event.godparents.map((group) => (
             <article
               key={group.family}
-              className="overflow-hidden rounded-3xl bg-ivory shadow-[0_20px_50px_-30px_rgba(58,50,40,0.5)]"
+              className="bg-ivory px-6 py-10 shadow-[0_20px_50px_-30px_rgba(58,50,40,0.5)]"
             >
-              <img
-                src={group.photo}
-                alt={group.family}
-                className="h-80 w-full object-cover md:h-96"
-              />
-              <div className="px-6 py-8">
-                <h3 className="font-serif text-3xl text-ink">{group.family}</h3>
-                <p className="mt-2 text-muted">{group.names}</p>
-              </div>
+              <h3 className="font-serif text-3xl text-ink">{group.family}</h3>
+              <p className="mt-2 text-muted">{group.names}</p>
             </article>
           ))}
         </div>

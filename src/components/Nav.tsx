@@ -6,7 +6,7 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-ivory/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:px-8">
         <a href="#top" className="font-serif text-xl tracking-wide text-ink">
           {event.couple.monogram}
         </a>

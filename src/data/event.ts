@@ -10,7 +10,7 @@ export const event = {
     name: 'Albert',
   },
   date: {
-    iso: '2026-10-03T13:30:00+03:00',
+    iso: '2026-10-03T15:00:00+03:00',
     display: '3 Octombrie 2026',
     displayShort: '3 OCTOMBRIE 2026',
     rsvpDeadline: '14 Septembrie 2026',
@@ -36,23 +36,21 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
     {
       family: 'Familia Lazăr',
       names: 'Anca și Titus',
-      photo: '/photos/nasi.svg',
     },
     {
       family: 'Familia Breazu',
       names: 'Mircea și Mihaela',
-      photo: '/photos/nasi.svg',
     },
   ],
   schedule: [
     {
-      time: '13:30',
+      time: '15:00',
       title: 'Cununie religioasă & Botez',
       description: 'Biserica Sf. Ilie Tesviteanul — cununia noastră și botezul lui Albert',
       mapsUrl: 'https://maps.app.goo.gl/qvyTgLrXZerMUxer6',
     },
     {
-      time: '16:00',
+      time: '18:00',
       title: 'Petrecere',
       description: 'Tresor Le Palais Timișoara — continuăm sărbătoarea împreună',
       mapsUrl: 'https://maps.app.goo.gl/MFRmyBsQDXh454HGA',
@@ -60,54 +58,16 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
   ],
   couplePhotos: [
     {
-      src: miri('WhatsApp Image 2026-08-18 at 4.27.16 PM.jpeg'),
-      alt: 'Sorin și Alexandrina la apus',
+      src: miri('1.jpeg'),
+      alt: 'Sorin și Alexandrina',
     },
     {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (1).jpeg'),
-      alt: 'Sorin și Alexandrina la mare',
+      src: miri('2.jfif'),
+      alt: 'Sorin și Alexandrina',
     },
     {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (2).jpeg'),
-      alt: 'Sorin și Alexandrina pe plajă',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (3).jpeg'),
-      alt: 'Sorin și Alexandrina pe faleză',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM.jpeg'),
-      alt: 'Sorin și Alexandrina în mașină',
-    },
-  ],
-  gallery: [
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.27.16 PM.jpeg'),
-      alt: 'Sorin și Alexandrina la apus',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (1).jpeg'),
-      alt: 'Sorin și Alexandrina la mare',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (2).jpeg'),
-      alt: 'Sorin și Alexandrina pe plajă',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM (3).jpeg'),
-      alt: 'Sorin și Alexandrina pe faleză',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.55 PM.jpeg'),
-      alt: 'Sorin și Alexandrina în mașină',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-18 at 4.32.57 PM.jpeg'),
-      alt: 'Sorin și Alexandrina în călătorie',
-    },
-    {
-      src: miri('WhatsApp Image 2026-08-12 at 7.33.32 PM.jpeg'),
-      alt: 'Sorin, Alexandrina și Albert',
+      src: miri('3.jfif'),
+      alt: 'Sorin și Alexandrina',
     },
   ],
   nav: [
@@ -115,7 +75,6 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
     { href: '#parinti', label: 'Părinții' },
     { href: '#nasi', label: 'Nașii' },
     { href: '#program', label: 'Programul Zilei' },
-    { href: '#galerie', label: 'Galerie' },
     { href: '#rsvp', label: 'RSVP' },
   ],
 } as const

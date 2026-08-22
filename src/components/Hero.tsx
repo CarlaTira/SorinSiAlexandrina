@@ -14,20 +14,22 @@ export function Hero() {
   }, [photos.length])
 
   return (
-    <section id="top" className="relative min-h-svh overflow-hidden">
+    <section id="top" className="relative min-h-[calc(100svh-3.5rem)] overflow-hidden">
       {photos.map((photo, photoIndex) => (
         <img
           key={photo.src}
           src={photo.src}
           alt={photo.alt}
-          className={`absolute inset-0 h-full w-full object-cover object-[center_20%] transition-opacity duration-1000 ${
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            photoIndex === 2 ? 'object-top' : 'object-[center_20%]'
+          } ${
             photoIndex === index ? 'opacity-100' : 'opacity-0'
           }`}
         />
       ))}
       <div className="absolute inset-0 bg-linear-to-b from-ink/35 via-ink/40 to-ink/75" />
 
-      <div className="relative z-10 flex min-h-svh flex-col items-center justify-center px-6 pb-36 pt-24 text-center text-ivory">
+      <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center px-6 pb-36 pt-24 text-center text-ivory">
         <p className="mb-4 text-xs uppercase tracking-[0.35em] text-cream">
           Vă invităm la nunta noastra
         </p>
@@ -61,7 +63,13 @@ export function Hero() {
                   : 'border-ivory/70 opacity-80 hover:opacity-100'
               }`}
             >
-              <img src={photo.src} alt="" className="h-16 w-14 object-cover md:h-24 md:w-20" />
+              <img
+                src={photo.src}
+                alt=""
+                className={`h-16 w-14 object-cover md:h-24 md:w-20 ${
+                  photoIndex === 2 ? 'object-top' : ''
+                }`}
+              />
             </button>
           ))}
         </div>
