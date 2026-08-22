@@ -31,7 +31,7 @@ Pozele sunt placeholder-e SVG în `public/photos/`. Înlocuiește-le cu JPG/PNG 
 1. Creează un Google Sheet: **Invitați Sorin Alexandrina**.
 2. Pe primul rând pune header-ele:
 
-   `Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mențiuni`
+   `Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mențiuni | Telefon | Cazare`
 
 3. Extensions → Apps Script. Copiază conținutul din `scripts/google-apps-script.js`.
 4. Deploy → New deployment → tip **Web app**.

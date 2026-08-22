@@ -13,7 +13,7 @@ export const event = {
     iso: '2026-10-03T13:30:00+03:00',
     display: '3 Octombrie 2026',
     displayShort: '3 OCTOMBRIE 2026',
-    rsvpDeadline: '1 Septembrie 2026',
+    rsvpDeadline: '14 Septembrie 2026',
   },
   story: {
     title: 'Povestea Noastră',

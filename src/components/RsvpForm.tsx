@@ -3,12 +3,15 @@ import { event } from '../data/event'
 
 type Attendance = 'yes' | 'no' | ''
 type Partner = 'yes' | 'no' | ''
+type Accommodation = 'yes' | 'no' | ''
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
 const emptyForm = {
   name: '',
+  phone: '',
   attendance: '' as Attendance,
   partner: '' as Partner,
+  accommodation: '' as Accommodation,
   children: 0,
   menuStandard: 0,
   menuVegetarian: 0,
@@ -26,9 +29,14 @@ export function RsvpForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!form.name.trim() || !form.attendance) {
+    if (!form.name.trim() || !form.phone.trim() || !form.attendance) {
       setStatus('error')
-      setMessage('Te rugăm să completezi numele și confirmarea.')
+      setMessage('Te rugăm să completezi numele, numărul de telefon și confirmarea.')
+      return
+    }
+    if (attending && !form.accommodation) {
+      setStatus('error')
+      setMessage('Te rugăm să ne spui dacă ai nevoie de cazare.')
       return
     }
     if (!endpoint) {
@@ -42,8 +50,10 @@ export function RsvpForm() {
 
     const payload = {
       name: form.name.trim(),
+      phone: form.phone.trim(),
       attendance: form.attendance === 'yes' ? 'Da' : 'Nu',
       partner: attending ? (form.partner === 'yes' ? 'Da' : 'Nu') : '',
+      accommodation: attending ? (form.accommodation === 'yes' ? 'Da' : 'Nu') : '',
       children: attending ? form.children : 0,
       menuStandard: attending ? form.menuStandard : 0,
       menuVegetarian: attending ? form.menuVegetarian : 0,
@@ -112,6 +122,20 @@ export function RsvpForm() {
             />
           </label>
 
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium">Număr de telefon</span>
+            <input
+              required
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={(e) => setForm((current) => ({ ...current, phone: e.target.value }))}
+              className="w-full rounded-xl border border-gold/30 bg-white px-4 py-3 outline-none focus:border-gold"
+              placeholder="07xx xxx xxx"
+            />
+          </label>
+
           {attending ? (
             <>
               <fieldset className="space-y-3">
@@ -139,6 +163,28 @@ export function RsvpForm() {
                 value={form.children}
                 onChange={(children) => setForm((current) => ({ ...current, children }))}
               />
+
+              <fieldset className="space-y-3">
+                <legend className="mb-2 text-sm font-medium">Ai nevoie de cazare?</legend>
+                <div className="flex gap-3">
+                  {(['yes', 'no'] as const).map((value) => (
+                    <label
+                      key={value}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-cream/50 px-4 py-3"
+                    >
+                      <input
+                        type="radio"
+                        name="accommodation"
+                        checked={form.accommodation === value}
+                        onChange={() =>
+                          setForm((current) => ({ ...current, accommodation: value }))
+                        }
+                      />
+                      {value === 'yes' ? 'Da' : 'Nu'}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
               <div>
                 <p className="mb-3 text-sm font-medium">Tip meniu</p>

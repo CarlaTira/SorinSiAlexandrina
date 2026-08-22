@@ -4,7 +4,7 @@
  * Setup:
  * 1. Create a Google Sheet named "Invitati Sorin Alexandrina"
  * 2. First row headers:
- *    Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mentiuni
+ *    Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mentiuni | Telefon | Cazare
  * 3. Extensions → Apps Script → paste this file
  * 4. Deploy → New deployment → Web app
  *    - Execute as: Me
@@ -22,6 +22,8 @@ const HEADERS = [
   'Meniu vegetarian',
   'Meniu de post',
   'Mențiuni',
+  'Telefon',
+  'Cazare',
 ]
 
 function ensureHeaders(sheet) {
@@ -49,6 +51,8 @@ function doPost(e) {
     data.menuVegetarian || 0,
     data.menuLent || 0,
     data.notes || '',
+    data.phone || '',
+    data.accommodation || '',
   ])
 
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
