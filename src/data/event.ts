@@ -35,11 +35,13 @@ Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și b
   godparents: [
     {
       family: 'Familia Lazăr',
-      names: 'Anca și Titus',
+      names: 'Titus și Anca',
+      photo: '/photos/nasii/nasi%202%20.jfif',
     },
     {
       family: 'Familia Breazu',
       names: 'Mircea și Mihaela',
+      photo: '/photos/nasii/nasi%201.png',
     },
   ],
   schedule: [

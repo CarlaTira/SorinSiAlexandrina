@@ -2,38 +2,46 @@ import { useEffect, useRef, useState } from 'react'
 import { event } from '../data/event'
 
 export function Godparents() {
+  const lazarCardRef = useRef<HTMLButtonElement>(null)
   const breazuCardRef = useRef<HTMLButtonElement>(null)
-  const flipTimerRef = useRef<number | null>(null)
-  const autoFlipTriggeredRef = useRef(false)
-  const [breazuFlipped, setBreazuFlipped] = useState(false)
+  const flipTimersRef = useRef(new Map<string, number>())
+  const autoFlippedFamiliesRef = useRef(new Set<string>())
+  const [flippedFamilies, setFlippedFamilies] = useState<string[]>([])
 
-  function showBreazuPhoto() {
-    if (flipTimerRef.current !== null) window.clearTimeout(flipTimerRef.current)
-    setBreazuFlipped(true)
-    flipTimerRef.current = window.setTimeout(() => {
-      setBreazuFlipped(false)
-      flipTimerRef.current = null
+  function showPhoto(family: string) {
+    const existingTimer = flipTimersRef.current.get(family)
+    if (existingTimer !== undefined) window.clearTimeout(existingTimer)
+    setFlippedFamilies((current) => current.includes(family) ? current : [...current, family])
+    const timer = window.setTimeout(() => {
+      setFlippedFamilies((current) => current.filter((name) => name !== family))
+      flipTimersRef.current.delete(family)
     }, 2700)
+    flipTimersRef.current.set(family, timer)
   }
 
   useEffect(() => {
-    const card = breazuCardRef.current
-    if (!card) return
+    const cards = [lazarCardRef.current, breazuCardRef.current].filter((card) => card !== null)
+    if (cards.length === 0) return
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || autoFlipTriggeredRef.current) return
-        autoFlipTriggeredRef.current = true
-        showBreazuPhoto()
-        observer.disconnect()
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const family = (entry.target as HTMLButtonElement).dataset.family
+          if (!family || autoFlippedFamiliesRef.current.has(family)) return
+          autoFlippedFamiliesRef.current.add(family)
+          showPhoto(family)
+          observer.unobserve(entry.target)
+        })
       },
       { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
     )
 
-    observer.observe(card)
+    cards.forEach((card) => observer.observe(card))
     return () => {
       observer.disconnect()
-      if (flipTimerRef.current !== null) window.clearTimeout(flipTimerRef.current)
+      flipTimersRef.current.forEach((timer) => window.clearTimeout(timer))
+      flipTimersRef.current.clear()
     }
   }, [])
 
@@ -60,33 +68,26 @@ export function Godparents() {
               </div>
             )
 
-            if (!isBreazu) {
-              return (
-                <article key={group.family} className="godparent-card">
-                  {content}
-                </article>
-              )
-            }
-
             return (
               <button
-                ref={breazuCardRef}
+                ref={isBreazu ? breazuCardRef : lazarCardRef}
                 key={group.family}
                 type="button"
+                data-family={group.family}
                 className="godparent-flip-card text-center"
-                aria-label="Arată fotografia nașilor Mircea și Mihaela pentru două secunde"
-                onClick={showBreazuPhoto}
+                aria-label={`Arată fotografia nașilor ${group.names} pentru două secunde`}
+                onClick={() => showPhoto(group.family)}
               >
-                <span className={`godparent-flip-inner ${breazuFlipped ? 'is-flipped' : ''}`}>
+                <span className={`godparent-flip-inner ${flippedFamilies.includes(group.family) ? 'is-flipped' : ''}`}>
                   <span className="godparent-card godparent-flip-face">{content}</span>
                   <span className="godparent-flip-face godparent-flip-back">
                     <img
-                      src="/photos/nasii/nasi%201.png"
-                      alt="Mircea și Mihaela Breazu"
-                      className="h-full w-full object-cover object-center"
+                      src={group.photo}
+                      alt={`${group.names}, ${group.family}`}
+                      className={`h-full w-full object-cover ${isBreazu ? 'scale-[1.08] object-[center_30%]' : 'object-top'}`}
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-ink/75 px-4 py-3 font-serif text-lg text-ivory">
-                      Mircea & Mihaela
+                      {group.names.replace(' și ', ' & ')}
                     </span>
                   </span>
                 </span>
