@@ -281,11 +281,11 @@ h3 {
   }
   90% {
     opacity: 0.72;
-    transform: scale(0.85) rotate(45deg);
+    transform: scale(0.85) rotate(225deg);
   }
   96% {
     opacity: 0.3;
-    transform: scale(0.45) rotate(45deg);
+    transform: scale(0.45) rotate(405deg);
   }
 }
 
