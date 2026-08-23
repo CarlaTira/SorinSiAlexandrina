@@ -12,6 +12,7 @@ export function Nav() {
             <span className="monogram-glyph">{event.couple.groom[0]}</span>
             <span className="monogram-glyph text-[0.65em]">&</span>
             <span className="monogram-glyph">{event.couple.bride[0]}</span>
+            <span className="monogram-sparkle" aria-hidden="true" />
           </span>
           <span className="hidden border-l border-gold/30 pl-3 sm:block">
             <span className="block font-display text-sm uppercase text-ivory">

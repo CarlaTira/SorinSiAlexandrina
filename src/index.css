@@ -64,12 +64,12 @@ h3 {
 .monogram-seal {
   position: relative;
   isolation: isolate;
-  animation: monogram-shimmer 7.5s ease-in-out infinite;
+  animation: monogram-shimmer 10s ease-in-out infinite;
 }
 
 .monogram-glyph {
   color: #c89a51;
-  animation: monogram-glyph-shimmer 7.5s ease-in-out infinite;
+  animation: monogram-glyph-shimmer 10s ease-in-out infinite;
 }
 
 .monogram-glyph:nth-child(2) {
@@ -101,6 +101,42 @@ h3 {
   z-index: -1;
   inset: 1px;
   background: var(--color-ink);
+}
+
+.monogram-sparkle {
+  position: absolute;
+  z-index: 2;
+  top: 0.18rem;
+  left: 0.16rem;
+  width: 0.18rem;
+  height: 0.18rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #fff4c7;
+  box-shadow: 0 0 0.2rem rgb(245 207 122 / 0.7);
+  opacity: 0;
+  transform: scale(0) rotate(45deg);
+  animation: monogram-sparkle 10s ease-in-out infinite;
+}
+
+.monogram-sparkle::before,
+.monogram-sparkle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  content: '';
+  background: linear-gradient(to right, transparent, #fff4c7, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.monogram-sparkle::before {
+  width: 0.65rem;
+  height: 1px;
+}
+
+.monogram-sparkle::after {
+  width: 1px;
+  height: 0.65rem;
 }
 
 .hero-photo-overlay {
@@ -213,10 +249,11 @@ h3 {
 @keyframes monogram-shimmer {
   0%,
   68%,
+  80%,
   100% {
     box-shadow: 0 0 0 rgb(226 183 99 / 0);
   }
-  82% {
+  72% {
     box-shadow: 0 0 12px rgb(236 194 112 / 0.32), inset 0 0 6px rgb(236 194 112 / 0.1);
   }
 }
@@ -224,13 +261,31 @@ h3 {
 @keyframes monogram-glyph-shimmer {
   0%,
   68%,
+  80%,
   100% {
     color: #c89a51;
     text-shadow: none;
   }
-  82% {
+  72% {
     color: #f8dfa0;
     text-shadow: 0 0 6px rgb(241 204 129 / 0.5);
+  }
+}
+
+@keyframes monogram-sparkle {
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(45deg);
+  }
+  90% {
+    opacity: 0.72;
+    transform: scale(0.85) rotate(45deg);
+  }
+  96% {
+    opacity: 0.3;
+    transform: scale(0.45) rotate(45deg);
   }
 }
 
@@ -249,6 +304,7 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .monogram-seal,
   .monogram-glyph,
+  .monogram-sparkle,
   .hero-reveal,
   .hero-word {
     animation: none;
