@@ -51,7 +51,7 @@ export function Godparents() {
         <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">Alături de noi</p>
         <h2 className="metallic-title mt-3 font-serif text-4xl md:text-5xl">Nașii Noștri</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted">
-          Nașii noștri dragi, care ne sunt familie prin alegere și prin inimă.
+          {event.godparentsIntro}
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {event.godparents.map((group) => {

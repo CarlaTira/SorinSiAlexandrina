@@ -6,9 +6,7 @@ export function Parents() {
       <div className="mx-auto max-w-4xl text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">Familia</p>
         <h2 className="metallic-title mt-3 font-serif text-4xl md:text-5xl">Părinții</h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted">
-          Cu recunoștință pentru cei care ne-au crescut și ne sunt alături.
-        </p>
+        <p className="mx-auto mt-4 max-w-2xl leading-8 text-muted">{event.parentsIntro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {event.parents.map((group) => (
             <article
