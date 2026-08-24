@@ -2,6 +2,7 @@ import { Countdown } from './components/Countdown'
 import { Footer } from './components/Footer'
 import { Godparents } from './components/Godparents'
 import { Hero } from './components/Hero'
+import { InvitationDivider } from './components/InvitationDivider'
 import { Nav } from './components/Nav'
 import { Parents } from './components/Parents'
 import { RsvpForm } from './components/RsvpForm'
@@ -15,6 +16,7 @@ function App() {
       <main className="pt-14">
         <Hero />
         <Story />
+        <InvitationDivider />
         <Parents />
         <Godparents />
         <Schedule />

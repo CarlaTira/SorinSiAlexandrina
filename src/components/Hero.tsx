@@ -60,7 +60,7 @@ export function Hero() {
       ))}
       <div className="hero-photo-overlay absolute inset-x-0 top-0 h-[52svh] md:inset-0 md:h-auto" />
 
-      <div className="relative z-10 flex flex-col items-center px-6 pb-10 pt-[calc(52svh+3.5rem)] text-center text-ivory md:min-h-[calc(100svh-3.5rem)] md:justify-center md:pb-36 md:pt-24">
+      <div className="relative z-10 flex flex-col items-center px-6 pb-8 pt-[calc(52svh+4rem)] text-center text-ivory md:min-h-[calc(100svh-3.5rem)] md:justify-center md:pb-32 md:pt-20">
         <p className="hero-gold-outline mb-2 text-xs uppercase tracking-[0.35em] text-cream md:mb-4">
           <WordRain text="Vă invităm la nunta noastră" start={200} />
         </p>
@@ -70,36 +70,36 @@ export function Hero() {
             start={1200}
           />
         </h1>
-        <div className="hero-script-light mt-3 flex items-center justify-center gap-3 text-[#e4bd72] md:mt-4 md:gap-4">
-          <span className="h-px w-10 bg-current opacity-60 md:w-14" aria-hidden="true" />
-          <span className="font-display text-3xl italic leading-none md:text-4xl">
+        <div className="hero-script-light mt-2 flex items-center justify-center gap-2.5 text-[#e4bd72] md:mt-3 md:gap-3">
+          <span className="h-px w-8 bg-current opacity-50 md:w-12" aria-hidden="true" />
+          <span className="font-display text-2xl italic leading-none opacity-90 md:text-3xl">
             <HeroReveal delay={1850}>&amp;</HeroReveal>
           </span>
-          <span className="h-px w-10 bg-current opacity-60 md:w-14" aria-hidden="true" />
+          <span className="h-px w-8 bg-current opacity-50 md:w-12" aria-hidden="true" />
         </div>
-        <p className="hero-script-light mt-2 max-w-sm text-balance px-2 font-script text-4xl leading-tight text-[#e4bd72] md:mt-3 md:max-w-xl md:text-5xl">
+        <p className="hero-script-light mt-1 max-w-sm text-balance px-2 font-script text-4xl leading-tight text-[#e4bd72] md:mt-2 md:max-w-xl md:text-5xl">
           <WordRain text={`botezul fiului nostru ${event.child.name}.`} start={2100} />
         </p>
         <div
-          className="ornamental-rule hero-reveal mt-4 text-lg md:mt-8"
+          className="ornamental-rule hero-reveal mt-2 text-lg md:mt-5"
           style={{ '--reveal-delay': '2750ms' } as CSSProperties}
           aria-hidden="true"
         >
           ·
         </div>
-        <p className="mt-4 text-sm uppercase tracking-[0.3em] md:mt-8">
+        <p className="mt-2 text-sm uppercase tracking-[0.3em] md:mt-5">
           <WordRain text={event.date.displayShort} start={3000} />
         </p>
         <a
           href="#rsvp"
-          className="mt-6 rounded-full border border-gold/80 bg-ink/25 px-8 py-3 text-sm uppercase tracking-widest text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-ink md:mt-10"
+          className="mt-4 rounded-full border border-gold/80 bg-ink/25 px-8 py-3 text-sm uppercase tracking-widest text-ivory backdrop-blur-sm transition hover:bg-gold hover:text-ink md:mt-7"
         >
           <HeroReveal delay={3900}>Confirmă prezența</HeroReveal>
         </a>
       </div>
 
       <div className="absolute inset-x-0 top-[calc(52svh-2rem)] z-10 flex justify-center px-4 md:bottom-6 md:top-auto">
-        <div className="flex max-w-5xl items-end gap-2 overflow-x-auto pb-1 md:gap-4">
+        <div className="flex max-w-5xl items-end gap-2 overflow-visible md:gap-4">
           {photos.map((photo, photoIndex) => (
             <button
               key={photo.src}

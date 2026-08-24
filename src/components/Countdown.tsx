@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { event } from '../data/event'
+import { MasonicColumnIcon } from './icons/MasonicColumnIcon'
+import { PlumbLineIcon } from './icons/PlumbLineIcon'
 
 type TimeLeft = {
   days: number
@@ -30,10 +32,10 @@ export function Countdown() {
   }, [])
 
   const units = [
-    { label: 'Zile', value: timeLeft.days },
-    { label: 'Ore', value: timeLeft.hours },
-    { label: 'Minute', value: timeLeft.minutes },
-    { label: 'Secunde', value: timeLeft.seconds },
+    { label: 'Zile', value: timeLeft.days, position: 'col-start-2 row-start-1' },
+    { label: 'Ore', value: timeLeft.hours, position: 'col-start-4 row-start-1' },
+    { label: 'Minute', value: timeLeft.minutes, position: 'col-start-2 row-start-2' },
+    { label: 'Secunde', value: timeLeft.seconds, position: 'col-start-4 row-start-2' },
   ]
 
   return (
@@ -41,15 +43,18 @@ export function Countdown() {
       <div className="mx-auto max-w-4xl text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-gold">Până la marele eveniment</p>
         <h2 className="mt-3 font-serif text-4xl text-cream md:text-5xl">Numărătoare inversă</h2>
-        <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-6">
+        <div className="mx-auto mt-8 grid max-w-xl grid-cols-[2.75rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.75rem] grid-rows-2 items-center gap-x-2 gap-y-6 md:grid-cols-[4rem_minmax(0,1fr)_3rem_minmax(0,1fr)_4rem] md:gap-x-6 md:gap-y-8">
+          <MasonicColumnIcon className="col-start-1 row-span-2 h-40 w-14 justify-self-center text-gold opacity-65 md:h-52 md:w-20" />
           {units.map((unit) => (
-            <div key={unit.label}>
-              <p className="font-serif text-5xl tabular-nums text-gold">
+            <div key={unit.label} className={unit.position}>
+              <p className="font-serif text-4xl tabular-nums text-gold md:text-5xl">
                 {String(unit.value).padStart(2, '0')}
               </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.25em] text-cream">{unit.label}</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-cream md:text-xs md:tracking-[0.25em]">{unit.label}</p>
             </div>
           ))}
+          <PlumbLineIcon className="col-start-3 row-span-2 h-16 w-6 justify-self-center text-gold md:h-20 md:w-8" />
+          <MasonicColumnIcon className="col-start-5 row-span-2 h-40 w-14 -scale-x-100 justify-self-center text-gold opacity-65 md:h-52 md:w-20" />
         </div>
       </div>
     </section>

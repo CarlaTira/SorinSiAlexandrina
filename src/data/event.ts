@@ -20,9 +20,9 @@ export const event = {
     quote: 'Nu credem în poveștile perfecte. Credem în oamenii care aleg să rămână, să crească împreună și să construiască o viață unul lângă celălalt.',
     body: `Iar când în viața noastră și-a făcut loc micul nostru Albert, am înțeles că familia este cel mai frumos dar pe care îl puteam primi.
 
-  De aceea, această zi are o însemnătate aparte pentru noi. Noi ne vom căsători, iar Albert va primi Taina Sfântului Botez, înconjurați de oamenii care ne-au sprijinit, ne-au fost aproape și au făcut parte din drumul nostru până aici.`,
+  De aceea, această zi are o însemnătate aparte pentru noi. Și dorim sa fim înconjurați de oamenii care ne-au sprijinit, ne-au fost aproape și au făcut parte din drumul nostru până aici.`,
   },
-  parentsIntro: 'Părinții noștri, Felicia și Traian, Daniela și Sabin, cei care ne-au crescut cu iubire, ne-au fost sprijin la fiecare pas și trăiesc astăzi, împreună cu noi, bucuria de a-l vedea pe Albert înconjurat de dragostea întregii familii.',
+  parentsIntro: 'Cu recunoștință pentru cei care ne-au crescut și ne sunt alături.',
   parents: [
     {
       side: 'Părinții mirelui',
@@ -33,7 +33,7 @@ export const event = {
       names: 'Sabin și Daniela',
     },
   ],
-  godparentsIntro: 'Ne vor fi alături și nașii noștri, Titus și Anca, Mircea și Mihaela pe care i-am ales cu sufletul și care a primit cu multă căldură rugămintea noastră de a ne călăuzi și sprijini în această nouă etapă a vieții.',
+  godparentsIntro: 'Nașii noștri dragi, care ne sunt familie prin alegere și prin inimă.',
   godparents: [
     {
       family: 'Familia Lazăr',

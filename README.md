@@ -88,3 +88,5 @@ Dacă RSVP-ul trebuie să meargă și online, pune `VITE_RSVP_WEBAPP_URL` în `.
 - Orele din program (13:30 / 16:00) sunt placeholder până le confirmi.
 - Petrecerea este la Tresor Le Palais Timișoara.
 - Nu există login și lista de invitați nu e publică pe site.
+
+Iconul „All Seeing Eye” este creat de Delapouite, preluat din Game Icons prin `react-icons`, sub licența CC BY 3.0.
