@@ -17,10 +17,14 @@ export const event = {
   },
   story: {
     title: 'Povestea Noastră',
-    quote: 'Inima știe înaintea noastră.\nNoi doar ne prindem mai târziu.',
-    body: `Ne-am întâlnit atunci când drumurile noastre s-au potrivit de la sine — fără grabă, cu zâmbete sincere și cu sentimentul că totul e la locul lui. De atunci, zilele s-au umplut de râs, de planuri și de liniștea de a fi împreună.
+    quote: 'Nu credem în poveștile perfecte. Credem în oamenii care aleg să rămână, să crească împreună și să construiască o viață unul lângă celălalt.',
+    body: `Iar când în viața noastră și-a făcut loc micul nostru Albert, am înțeles că familia este cel mai frumos dar pe care îl puteam primi.
 
-Acum vrem să sărbătorim două bucurii în aceeași zi: cununia noastră și botezul lui Albert. Ne-ar umple inima să fiți alături de noi, să râdem, să dansăm și să trăim această zi împreună.`,
+De aceea, această zi are o însemnătate aparte pentru noi. Noi ne vom căsători, iar Albert va primi Taina Sfântului Botez, înconjurați de oamenii care ne-au sprijinit, ne-au fost aproape și au făcut parte din drumul nostru până aici.
+
+Părinții noștri, Felicia și Traian, Daniela și Sabin, cei care ne-au crescut cu iubire, ne-au fost sprijin la fiecare pas și trăiesc astăzi, împreună cu noi, bucuria de a-l vedea pe Albert înconjurat de dragostea întregii familii.
+
+Ne vor fi alături și nașii noștri, Titus și Anca, Mircea și Mihaela pe care i-am ales cu sufletul și care a primit cu multă căldură rugămintea noastră de a ne călăuzi și sprijini în această nouă etapă a vieții.`,
   },
   parents: [
     {

@@ -1,6 +1,6 @@
 # Sorin & Alexandrina — Invitație nuntă și botez
 
-Invitație one-page pentru 3 octombrie 2026: nunta lui Sorin și Alexandrina și botezul lui Albert.
+Invitație one-page pentru 3 octombrie 2026: nunta lui Sorin și Alexandrina și botezul fiului nostru Albert.
 
 Stack: Vite + React + TypeScript + Tailwind CSS v4. Hosting recomandat: Cloudflare Pages (gratuit). RSVP-urile se salvează într-un Google Sheet.
 

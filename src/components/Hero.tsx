@@ -70,8 +70,15 @@ export function Hero() {
             start={1200}
           />
         </h1>
-        <p className="hero-script-light mt-2 font-script text-4xl leading-none text-[#e4bd72] md:mt-4 md:text-5xl">
-          <WordRain text={`și botezul lui ${event.child.name}`} start={1900} />
+        <div className="hero-script-light mt-3 flex items-center justify-center gap-3 text-[#e4bd72] md:mt-4 md:gap-4">
+          <span className="h-px w-10 bg-current opacity-60 md:w-14" aria-hidden="true" />
+          <span className="font-display text-3xl italic leading-none md:text-4xl">
+            <HeroReveal delay={1850}>&amp;</HeroReveal>
+          </span>
+          <span className="h-px w-10 bg-current opacity-60 md:w-14" aria-hidden="true" />
+        </div>
+        <p className="hero-script-light mt-2 max-w-sm text-balance px-2 font-script text-4xl leading-tight text-[#e4bd72] md:mt-3 md:max-w-xl md:text-5xl">
+          <WordRain text={`botezul fiului nostru ${event.child.name}.`} start={2100} />
         </p>
         <div
           className="ornamental-rule hero-reveal mt-4 text-lg md:mt-8"
