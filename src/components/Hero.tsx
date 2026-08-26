@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { event } from '../data/event'
+import { AcaciaLeafIcon } from './icons/AcaciaLeafIcon'
 
 const wordDelay = 180
 
@@ -81,11 +82,11 @@ export function Hero() {
           <WordRain text={`botezul fiului nostru ${event.child.name}.`} start={2100} />
         </p>
         <div
-          className="ornamental-rule hero-reveal mt-2 text-lg md:mt-5"
+          className="hero-reveal mt-2 text-white md:mt-5"
           style={{ '--reveal-delay': '2750ms' } as CSSProperties}
           aria-hidden="true"
         >
-          ·
+          <AcaciaLeafIcon className="h-14 w-9 origin-bottom rotate-6 drop-shadow-[0_1px_2px_rgb(17_28_23/0.8)] md:h-16 md:w-10" />
         </div>
         <p className="mt-2 text-sm uppercase tracking-[0.3em] md:mt-5">
           <WordRain text={event.date.displayShort} start={3000} />
