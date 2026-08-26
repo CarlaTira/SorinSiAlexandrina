@@ -54,7 +54,7 @@ export const event = {
       mapsUrl: 'https://maps.app.goo.gl/qvyTgLrXZerMUxer6',
     },
     {
-      time: '18:00',
+      time: '19:00',
       title: 'Petrecere',
       description: 'Tresor Le Palais Timișoara — continuăm sărbătoarea împreună',
       mapsUrl: 'https://maps.app.goo.gl/MFRmyBsQDXh454HGA',
@@ -70,7 +70,7 @@ export const event = {
       alt: 'Sorin și Alexandrina',
     },
     {
-      src: miri('3.jfif'),
+      src: miri('3.jpg'),
       alt: 'Sorin și Alexandrina',
     },
   ],

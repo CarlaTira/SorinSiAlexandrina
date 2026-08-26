@@ -52,7 +52,7 @@ export function Hero() {
           src={photo.src}
           alt={photo.alt}
           className={`absolute inset-x-0 top-0 h-[52svh] w-full object-cover transition-opacity duration-[1800ms] ease-in-out md:inset-0 md:h-full ${
-            photoIndex === 2 ? 'object-top' : 'object-[center_20%]'
+            photoIndex === 2 ? 'object-[center_42%]' : 'object-[center_20%]'
           } ${
             photoIndex === index ? 'opacity-100' : 'opacity-0'
           }`}
@@ -116,7 +116,7 @@ export function Hero() {
                 src={photo.src}
                 alt=""
                 className={`h-16 w-14 object-cover md:h-24 md:w-20 ${
-                  photoIndex === 2 ? 'object-top' : ''
+                  photoIndex === 2 ? 'object-center' : ''
                 }`}
               />
             </button>
