@@ -57,9 +57,7 @@ export function Countdown() {
           <MasonicColumnIcon className="col-start-5 row-span-2 h-40 w-14 -scale-x-100 justify-self-center text-gold opacity-65 md:h-52 md:w-20" />
         </div>
         <div className="mx-auto mt-5 h-px w-12 bg-gold/55" aria-hidden="true" />
-        <p className="mt-2 font-script text-3xl text-gold md:text-4xl">
-          Amor Junxit Mors Non Separabit
-        </p>
+       
       </div>
     </section>
   )
