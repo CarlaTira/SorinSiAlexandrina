@@ -41,8 +41,8 @@ export function Countdown() {
   return (
     <section className="bg-ink px-6 pb-3 pt-16 text-ivory md:px-8 md:pb-4 md:pt-20">
       <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-gold">Până la marele eveniment</p>
-        <h2 className="mt-3 font-serif text-2xl italic text-cream/80 md:text-3xl">Fugit irreparabile tempus</h2>
+        <p className="text-xs uppercase tracking-[0.3em] text-gold">Până la eveniment</p>
+        <h2 className="mt-3 font-serif text-2xl italic text-cream/80 md:text-3xl">In tacito tempore, amor manet...</h2>
         <div className="mx-auto mt-8 grid max-w-xl grid-cols-[2.75rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.75rem] grid-rows-2 items-center gap-x-2 gap-y-6 md:grid-cols-[4rem_minmax(0,1fr)_3rem_minmax(0,1fr)_4rem] md:gap-x-6 md:gap-y-8">
           <MasonicColumnIcon className="col-start-1 row-span-2 h-40 w-14 justify-self-center text-gold opacity-65 md:h-52 md:w-20" />
           {units.map((unit) => (
