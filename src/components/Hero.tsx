@@ -87,7 +87,7 @@ export function Hero() {
           aria-hidden="true"
         >
           <span className="flex h-9 w-16 items-center justify-center md:h-10 md:w-20">
-            <AcaciaLeafIcon className="h-16 w-8 rotate-90 drop-shadow-[0_1px_2px_rgb(17_28_23/0.8)] md:h-20 md:w-10" />
+            <AcaciaLeafIcon className="h-16 w-8 rotate-45 drop-shadow-[0_1px_2px_rgb(17_28_23/0.8)] md:h-20 md:w-10" />
           </span>
         </div>
         <p className="mt-2 text-sm uppercase tracking-[0.3em] md:mt-5">
