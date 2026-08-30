@@ -50,7 +50,7 @@ export const event = {
     {
       time: '15:00',
       title: 'Cununie religioasă & Botez',
-      description: 'Biserica Sf. Ilie Tesviteanul — cununia noastră și botezul lui Albert',
+      description: 'Biserica Sf. Ilie Tesviteanul Jebel — cununia noastră și botezul lui Albert',
       mapsUrl: 'https://maps.app.goo.gl/qvyTgLrXZerMUxer6',
     },
     {
