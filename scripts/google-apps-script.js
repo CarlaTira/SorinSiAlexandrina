@@ -4,7 +4,7 @@
  * Setup:
  * 1. Create a Google Sheet named "Invitati Sorin Alexandrina"
  * 2. First row headers:
- *    Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mentiuni | Telefon | Cazare
+ *    Timestamp | Nume contact | Confirmare | Total persoane | Persoane | Meniu standard | Meniu vegetarian | Meniu de post | Mentiuni | Telefon | Cazare
  * 3. Extensions → Apps Script → paste this file
  * 4. Deploy → New deployment → Web app
  *    - Execute as: Me
@@ -14,10 +14,10 @@
 
 const HEADERS = [
   'Timestamp',
-  'Nume',
+  'Nume contact',
   'Confirmare',
-  'Partener',
-  'Nr copii',
+  'Total persoane',
+  'Persoane',
   'Meniu standard',
   'Meniu vegetarian',
   'Meniu de post',
@@ -34,19 +34,26 @@ function ensureHeaders(sheet) {
   if (missing || outdated) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
   }
+
+  sheet.setFrozenRows(1)
+  sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
+  sheet.getRange('E:E').setWrap(true)
 }
 
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
   ensureHeaders(sheet)
   const data = JSON.parse(e.postData.contents)
+  const people = Array.isArray(data.people)
+    ? data.people.map((person) => String(person).trim()).filter(Boolean)
+    : []
 
   sheet.appendRow([
     new Date(),
     data.name || '',
     data.attendance || '',
-    data.partner || '',
-    data.children || 0,
+    data.attendance === 'Da' ? people.length : 0,
+    people.join('\n'),
     data.menuStandard || 0,
     data.menuVegetarian || 0,
     data.menuLent || 0,

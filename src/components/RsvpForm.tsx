@@ -2,17 +2,17 @@ import { useState, type FormEvent } from 'react'
 import { event } from '../data/event'
 
 type Attendance = 'yes' | 'no' | ''
-type Partner = 'yes' | 'no' | ''
 type Accommodation = 'yes' | 'no' | ''
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
+const MAX_PEOPLE = 20
+
 const emptyForm = {
-  name: '',
   phone: '',
   attendance: '' as Attendance,
-  partner: '' as Partner,
   accommodation: '' as Accommodation,
-  children: 0,
+  totalPeople: 1,
+  people: [''],
   menuStandard: 0,
   menuVegetarian: 0,
   menuLent: 0,
@@ -29,9 +29,9 @@ export function RsvpForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!form.name.trim() || !form.phone.trim() || !form.attendance) {
+    if (!form.phone.trim() || !form.attendance || form.people.some((person) => !person.trim())) {
       setStatus('error')
-      setMessage('Te rugăm să completezi numele, numărul de telefon și confirmarea.')
+      setMessage('Te rugăm să completezi numele persoanelor, numărul de telefon și confirmarea.')
       return
     }
     if (attending && !form.accommodation) {
@@ -49,12 +49,12 @@ export function RsvpForm() {
     setMessage('')
 
     const payload = {
-      name: form.name.trim(),
+      name: form.people[0].trim(),
       phone: form.phone.trim(),
       attendance: form.attendance === 'yes' ? 'Da' : 'Nu',
-      partner: attending ? (form.partner === 'yes' ? 'Da' : 'Nu') : '',
       accommodation: attending ? (form.accommodation === 'yes' ? 'Da' : 'Nu') : '',
-      children: attending ? form.children : 0,
+      totalPeople: attending ? form.totalPeople : 0,
+      people: form.people.map((person) => person.trim()),
       menuStandard: attending ? form.menuStandard : 0,
       menuVegetarian: attending ? form.menuVegetarian : 0,
       menuLent: attending ? form.menuLent : 0,
@@ -105,22 +105,64 @@ export function RsvpForm() {
                 type="radio"
                 name="attendance"
                 checked={form.attendance === 'no'}
-                onChange={() => setForm((current) => ({ ...current, attendance: 'no' }))}
+                onChange={() =>
+                  setForm((current) => ({
+                    ...current,
+                    attendance: 'no',
+                    totalPeople: 1,
+                    people: [current.people[0] ?? ''],
+                  }))
+                }
               />
               Din păcate nu pot ajunge, dar sunt alături de voi cu gândul.
             </label>
           </fieldset>
 
-          <label className="block">
-            <span className="mb-2 block text-sm font-medium">Numele complet</span>
-            <input
-              required
-              value={form.name}
-              onChange={(e) => setForm((current) => ({ ...current, name: e.target.value }))}
-              className="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 outline-none focus:border-ink"
-              placeholder="Nume și prenume"
+          {attending ? (
+            <NumberField
+              label="Total persoane"
+              value={form.totalPeople}
+              min={1}
+              max={MAX_PEOPLE}
+              onChange={(totalPeople) =>
+                setForm((current) => ({
+                  ...current,
+                  totalPeople,
+                  people: Array.from(
+                    { length: totalPeople },
+                    (_, index) => current.people[index] ?? '',
+                  ),
+                }))
+              }
             />
-          </label>
+          ) : null}
+
+          <div className="space-y-3">
+            <p className="text-sm font-medium">
+              {attending ? 'Persoanele care vor participa' : 'Nume și prenume'}
+            </p>
+            {form.people.map((person, index) => (
+              <label key={index} className="block">
+                {attending ? (
+                  <span className="mb-2 block text-sm text-muted">Persoana {index + 1}</span>
+                ) : null}
+                <input
+                  required
+                  value={person}
+                  onChange={(e) =>
+                    setForm((current) => ({
+                      ...current,
+                      people: current.people.map((name, personIndex) =>
+                        personIndex === index ? e.target.value : name,
+                      ),
+                    }))
+                  }
+                  className="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 outline-none focus:border-ink"
+                  placeholder="Nume și prenume"
+                />
+              </label>
+            ))}
+          </div>
 
           <label className="block">
             <span className="mb-2 block text-sm font-medium">Număr de telefon</span>
@@ -138,31 +180,6 @@ export function RsvpForm() {
 
           {attending ? (
             <>
-              <fieldset className="space-y-3">
-                <legend className="mb-2 text-sm font-medium">Vei veni alături de partener/parteneră?</legend>
-                <div className="flex gap-3">
-                  {(['yes', 'no'] as const).map((value) => (
-                    <label
-                      key={value}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/30 bg-ivory px-4 py-3"
-                    >
-                      <input
-                        type="radio"
-                        name="partner"
-                        checked={form.partner === value}
-                        onChange={() => setForm((current) => ({ ...current, partner: value }))}
-                      />
-                      {value === 'yes' ? 'Da' : 'Nu'}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <NumberField
-                label="Număr copii"
-                value={form.children}
-                onChange={(children) => setForm((current) => ({ ...current, children }))}
-              />
 
               <fieldset className="space-y-3">
                 <legend className="mb-2 text-sm font-medium">Ai nevoie de cazare?</legend>
@@ -243,10 +260,14 @@ export function RsvpForm() {
 function NumberField({
   label,
   value,
+  min = 0,
+  max,
   onChange,
 }: {
   label: string
   value: number
+  min?: number
+  max?: number
   onChange: (value: number) => void
 }) {
   return (
@@ -256,7 +277,8 @@ function NumberField({
         <button
           type="button"
           className="h-8 w-8 rounded-full border border-gold/40"
-          onClick={() => onChange(Math.max(0, value - 1))}
+          onClick={() => onChange(Math.max(min, value - 1))}
+          disabled={value <= min}
           aria-label={`Scade ${label}`}
         >
           −
@@ -265,7 +287,8 @@ function NumberField({
         <button
           type="button"
           className="h-8 w-8 rounded-full border border-gold/40"
-          onClick={() => onChange(value + 1)}
+          onClick={() => onChange(max === undefined ? value + 1 : Math.min(max, value + 1))}
+          disabled={max !== undefined && value >= max}
           aria-label={`Adaugă ${label}`}
         >
           +

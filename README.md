@@ -31,10 +31,10 @@ Pozele sunt placeholder-e SVG în `public/photos/`. Înlocuiește-le cu JPG/PNG 
 1. Creează un Google Sheet: **Invitați Sorin Alexandrina**.
 2. Pe primul rând pune header-ele:
 
-   `Timestamp | Nume | Confirmare | Partener | Nr copii | Meniu standard | Meniu vegetarian | Meniu de post | Mențiuni | Telefon | Cazare`
+   `Timestamp | Nume contact | Confirmare | Total persoane | Persoane | Meniu standard | Meniu vegetarian | Meniu de post | Mențiuni | Telefon | Cazare`
 
 3. Extensions → Apps Script. Copiază conținutul din `scripts/google-apps-script.js`.
-4. Deploy → New deployment → tip **Web app**.
+4. Deploy → New deployment → tip **Web app**. Pentru un Web App existent, folosește **Manage deployments → Edit → New version → Deploy**.
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Copiază URL-ul Web App în `.env`:
@@ -44,6 +44,8 @@ Pozele sunt placeholder-e SVG în `public/photos/`. Înlocuiește-le cu JPG/PNG 
    ```
 
 6. Repornește `npm run dev` și trimite un test din formular.
+
+Coloana **Persoane** conține toate numele din confirmare, câte unul pe rând în aceeași celulă. Scriptul actualizează automat antetul și activează încadrarea textului pentru această coloană.
 
 Pentru Excel: în Sheet, File → Download → Microsoft Excel (.xlsx).
 
